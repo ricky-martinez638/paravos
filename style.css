@@ -1,0 +1,93 @@
+body {
+  background: #fbd38d;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Botón */
+#abrir-btn {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  font-size: 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: background 0.3s ease;
+}
+#abrir-btn:hover {
+  background: #e8435f;
+}
+
+/* Nota */
+.nota {
+  background: #ffb6c1;
+  width: 300px;
+  max-width: 90%;
+  padding: 30px;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+  border-radius: 10px;
+  transform: rotate(-3deg) scale(0);
+  position: relative;
+  z-index: 10;
+  opacity: 0;
+  transition: transform 0.7s ease, opacity 0.7s ease;
+}
+
+/* Nota visible */
+.nota.mostrar {
+  transform: rotate(-3deg) scale(1);
+  opacity: 1;
+}
+
+.nota h2 {
+  margin-top: 0;
+}
+
+.nota p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Corazones flotando */
+.corazones-flotando .corazon {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: red;
+  clip-path: polygon(50% 0%, 100% 35%, 80% 100%, 50% 80%, 20% 100%, 0% 35%);
+  opacity: 0.8;
+  animation: flotar 6s linear infinite;
+}
+
+/* Animación corazones */
+@keyframes flotar {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-800px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+  .nota {
+    width: 90%;
+    padding: 20px;
+  }
+  #abrir-btn {
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+}
